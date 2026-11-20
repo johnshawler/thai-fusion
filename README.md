@@ -11,8 +11,18 @@ npm run build    # production build into dist/
 npm run preview  # serve the production build locally
 ```
 
-`dist/` is plain static files. Upload it to any static host (Cloudflare Pages, Netlify,
-Vercel, S3, or ordinary web hosting). Paths are relative, so it also works in a subfolder.
+## Deploy
+
+The site runs on Cloudflare Workers (static assets) at https://thai-fusion.johnshawler.com.
+`wrangler.jsonc` holds the Worker name and the custom domain.
+
+```bash
+npx wrangler login   # once per machine
+npm run deploy       # builds, uploads dist/ and attaches the domain
+```
+
+`dist/` is plain static files, so any other static host works too. Paths are relative,
+so it also works in a subfolder.
 
 ## Editing content
 
