@@ -4,5 +4,9 @@
   "name": "thai-fusion",
   "compatibility_date": "2026-11-17",
   "assets": { "directory": "./dist" },
-  "routes": [{ "pattern": "thai-fusion.johnshawler.com", "custom_domain": true }]
+  "routes": [
+    { "pattern": "thai-fusion.johnshawler.com", "custom_domain": true },
+    { "pattern": "thaifusionwv.com", "custom_domain": true },
+    { "pattern": "www.thaifusionwv.com", "custom_domain": true }
+  ]
 }
