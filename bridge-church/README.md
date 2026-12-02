@@ -19,14 +19,26 @@ npm run typecheck
 
 ## Deploy
 
-`dist/` is plain static files with relative paths, so any static host works, including a subfolder.
-For Cloudflare Workers, `wrangler.jsonc` is ready:
+The live copy is at **https://johnshawler.com/bridge**. It is a preview: it is marked `noindex`, so
+search engines leave it alone and it never competes with the church's own site.
 
-```bash
-npm run build && npx wrangler deploy
-```
+How it is served: the built site is committed in `published/`, and a small Cloudflare Worker
+(`worker/index.js`) on the routes `johnshawler.com/bridge` and `johnshawler.com/bridge/*` serves those
+files from this public GitHub repository, pinned to the commit in `SITE_REF` (`wrangler.jsonc`).
+Cloudflare caches each file at the edge, so GitHub is only asked once per file per commit.
 
-Add a `routes` entry with your domain to `wrangler.jsonc` once the domain should point here.
+To publish a change:
+
+1. `npm run build:published` (builds into `published/` with johnshawler.com/bridge links)
+2. Commit and push `published/`.
+3. Set `SITE_REF` in `wrangler.jsonc` to that commit's hash and run `npm run deploy`
+   (needs `npx wrangler login` once on your machine).
+
+If this branch is squash-merged or deleted, point `SITE_REF` at a commit on `main` that contains
+`published/` and deploy again, so the pinned files stay reachable.
+
+`npm run build` makes a normal build in `dist/` for the church's own domain, without `noindex`; any
+static host can serve it.
 
 ## Editing content
 

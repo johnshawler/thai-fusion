@@ -1,8 +1,14 @@
 {
-  // Cloudflare Workers static-assets deployment: `npm run build && npx wrangler deploy`.
-  // Add a "routes" entry with { "pattern": "<your domain>", "custom_domain": true } when the domain is ready.
-  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // The Worker behind https://johnshawler.com/bridge. It serves the built site in published/
+  // from this public GitHub repository at the commit in SITE_REF (see worker/index.js).
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bridge-church",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-17",
-  "assets": { "directory": "./dist" }
+  "workers_dev": false,
+  "vars": { "SITE_REF": "REPLACE_WITH_COMMIT" },
+  "routes": [
+    { "pattern": "johnshawler.com/bridge", "zone_name": "johnshawler.com" },
+    { "pattern": "johnshawler.com/bridge/*", "zone_name": "johnshawler.com" }
+  ]
 }

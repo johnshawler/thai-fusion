@@ -9,6 +9,12 @@ import {
   tokens,
 } from './src/render.ts';
 
+// Where this build will live. Defaults to the church's own domain; preview deploys override it,
+// so canonical links and the share image point at the preview.
+const siteUrl = (process.env.SITE_URL ?? tokens.url).replace(/\/$/, '');
+// Preview copies ask search engines not to index them, so they never compete with the real site.
+const robots = process.env.NOINDEX === '1' ? '<meta name="robots" content="noindex, nofollow">' : '';
+
 /** Prerenders events, people and search-engine data from src/data into index.html. */
 function prerender(): Plugin {
   return {
@@ -25,7 +31,8 @@ function prerender(): Plugin {
           .replace('<!--@ministries-->', renderMinistries())
           .replace('<!--@poster-->', renderPoster())
           .replace('<!--@jsonld-->', renderJsonLd(now))
-          .replace(/\{\{(\w+)\}\}/g, (m, k: string) => tokens[k] ?? m);
+          .replace('<!--@robots-->', robots)
+          .replace(/\{\{(\w+)\}\}/g, (m, k: string) => (k === 'url' ? siteUrl : (tokens[k] ?? m)));
       },
     },
   };
