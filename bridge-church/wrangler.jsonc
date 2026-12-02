@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers static-assets deployment: `npm run build && npx wrangler deploy`.
+  // Add a "routes" entry with { "pattern": "<your domain>", "custom_domain": true } when the domain is ready.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "bridge-church",
+  "compatibility_date": "2026-11-17",
+  "assets": { "directory": "./dist" }
+}
